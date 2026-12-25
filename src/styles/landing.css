@@ -1,0 +1,672 @@
+/*
+ * The front page. White paper on an ink desk: the question, then the sum that answers it,
+ * then pages from the register with the day in the margin.
+ */
+
+.front-top {
+  background: var(--ink);
+  color: #fff;
+}
+
+.front-nav,
+.front-hero,
+.front-days,
+.front-more > div,
+.front-end > div {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.front-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 80px;
+}
+
+.front-nav .brand {
+  margin-right: auto;
+}
+
+.front-nav a {
+  color: #fff;
+  white-space: nowrap;
+}
+
+.front-top .button:not(.marker),
+.front-end .button:not(.marker) {
+  border-color: rgb(255 255 255 / 0.6);
+  background: none;
+  color: #fff;
+}
+
+.front-top .button:not(.marker):hover,
+.front-end .button:not(.marker):hover {
+  border-color: #fff;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.front-hero {
+  padding-block: clamp(26px, 4.4vw, 58px) clamp(36px, 6vw, 76px);
+}
+
+.front-hero h1 {
+  color: #fff;
+  font-size: clamp(2.3rem, 0.86rem + 5.35vw, 4.9rem);
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.08;
+}
+
+.front-hero mark {
+  padding-inline: 0.18em;
+  margin-inline: -0.1em;
+  background: linear-gradient(96deg, transparent 0.115em, var(--marker) 0.12em, var(--marker) calc(100% - 0.12em), transparent calc(100% - 0.115em)) 0 86% / 100% 1.02em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: var(--ink-deep);
+}
+
+.front-lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 48px;
+  margin: clamp(18px, 2.2vw, 28px) 0 clamp(26px, 3.4vw, 42px);
+}
+
+.front-lead > p {
+  flex: 1 1 420px;
+  max-width: 72ch;
+  color: #d5e4e0;
+  font-size: 1.14rem;
+}
+
+.front-start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  color: #d5e4e0;
+}
+
+.front-start .button,
+.front-end .button {
+  min-height: 48px;
+  padding-inline: 24px;
+  font-size: 1.06rem;
+}
+
+/* ---------- the sum: a counterfoil to tick, torn along the holes from the answer ---------- */
+
+.try {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 15fr);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--text);
+}
+
+.try-stub,
+.try-answer {
+  min-width: 0;
+  padding: 24px 28px 26px;
+}
+
+.try-stub {
+  display: grid;
+  align-content: space-between;
+  gap: 18px;
+}
+
+.try-answer {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 12px;
+  border-left: 2px dotted #8ba8a2;
+}
+
+.try-answer::before,
+.try-answer::after {
+  position: absolute;
+  left: -13px;
+  width: 24px;
+  height: 12px;
+  background: var(--ink);
+  content: "";
+}
+
+.try-answer::before {
+  top: 0;
+  border-radius: 0 0 12px 12px;
+}
+
+.try-answer::after {
+  bottom: 0;
+  border-radius: 12px 12px 0 0;
+}
+
+.try fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.try legend,
+.try h2 {
+  width: 100%;
+  padding: 0 0 6px;
+  color: var(--ink);
+  font-size: 1rem;
+  font-stretch: 100%;
+  font-weight: 650;
+}
+
+.try legend span {
+  float: right;
+  color: var(--text-soft);
+  font-size: 0.94rem;
+  font-weight: 400;
+}
+
+.try .risk {
+  padding-block: 10px;
+}
+
+.try .risk input {
+  grid-row: auto;
+}
+
+.try-own {
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.try-own h2 {
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.try-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 12px;
+}
+
+.try-line + .try-line {
+  background: var(--band);
+}
+
+.try-line.strong {
+  padding: 0 12px 0 0;
+  color: var(--ink);
+  font-size: 1.12rem;
+  font-weight: 650;
+}
+
+.try .soft {
+  margin-left: 6px;
+}
+
+.try .answer,
+.try .answer.is-short {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 26px;
+  min-height: 104px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.try .answer .yes-no {
+  min-width: 1.9em;
+  font-size: clamp(3.4rem, 2.6rem + 2.8vw, 5rem);
+  line-height: 0.95;
+}
+
+.try .answer p {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+.try .legend {
+  justify-content: flex-start;
+}
+
+/* ---------- pages from the register ---------- */
+
+.front-days {
+  padding-block: clamp(48px, 7vw, 96px) clamp(40px, 6vw, 84px);
+}
+
+.front-days > header {
+  padding-bottom: clamp(26px, 3.4vw, 44px);
+}
+
+.front-days > header p {
+  max-width: 62ch;
+  margin-top: 12px;
+  color: var(--text-soft);
+  font-size: 1.1rem;
+}
+
+.front-days > header h2,
+.front-more h2,
+.front-end h2 {
+  font-size: clamp(1.7rem, 1.2rem + 1.9vw, 2.7rem);
+  letter-spacing: -0.012em;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 4fr) minmax(0, 8fr);
+  gap: 20px 40px;
+  padding: 36px 0 clamp(48px, 5.4vw, 76px);
+  border-top: 1.5px solid var(--ink);
+}
+
+.entry time,
+.any-day {
+  color: var(--ink);
+  font-size: 1.14rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.entry time b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 4.6rem;
+  font-stretch: 112%;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 0.82;
+}
+
+.entry time span {
+  display: block;
+  color: var(--text-soft);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.entry-text h3 {
+  font-size: 1.45rem;
+  font-stretch: var(--wide);
+}
+
+.entry-text p {
+  max-width: 48ch;
+  margin-top: 12px;
+}
+
+.entry-show {
+  min-width: 0;
+}
+
+/* twelve cheques in a bundle */
+
+.bundle {
+  position: relative;
+  margin: 0 18px 36px 0;
+}
+
+.bundle .cheque {
+  position: relative;
+  z-index: 1;
+}
+
+.bundle::before,
+.bundle::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #9dbab4;
+  border-radius: 7px;
+  background: #f2f8f5;
+  content: "";
+}
+
+.bundle::before {
+  translate: 18px 18px;
+  box-shadow: -3px -3px 0 -1px #f2f8f5, -3px -3px 0 0 #9dbab4, -6px -6px 0 -1px #f2f8f5, -6px -6px 0 0 #9dbab4;
+}
+
+.bundle::after {
+  translate: 9px 9px;
+  box-shadow: -3px -3px 0 -1px #f2f8f5, -3px -3px 0 0 #9dbab4;
+}
+
+.twelve ol {
+  columns: 3;
+  column-gap: 28px;
+}
+
+.twelve li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  gap: 0 12px;
+  min-height: 56px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+  line-height: 1.4;
+  break-inside: avoid;
+}
+
+.twelve li .soft {
+  grid-column: 1 / -1;
+  font-size: 0.93rem;
+  text-align: right;
+}
+
+/* the photo */
+
+.front-photo {
+  position: relative;
+  overflow: hidden;
+  max-width: 680px;
+  border-radius: var(--radius);
+  background: #6b5746;
+}
+
+.front-photo img {
+  width: 100%;
+  height: auto;
+}
+
+.front-photo .cover-box {
+  position: absolute;
+  background: #000;
+}
+
+.front-photo .cover-box.selected {
+  outline: 2px solid var(--marker);
+}
+
+.front-photo .cover-box i {
+  position: absolute;
+  right: -7px;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--marker);
+}
+
+/* the cheque that came back */
+
+.returned .stamp {
+  margin-top: 4px;
+  font-size: 1.32rem;
+}
+
+.returned .debts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  margin-top: 34px;
+}
+
+/* the printed list */
+
+.sheet {
+  max-width: 600px;
+  padding: 30px 34px 24px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgb(8 48 46 / 0.12), 0 14px 34px rgb(8 48 46 / 0.13);
+}
+
+.sheet-head {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 16px;
+}
+
+.sheet-head strong {
+  font-size: 1.3rem;
+  font-stretch: var(--wide);
+}
+
+.sheet > p {
+  margin-top: 12px;
+}
+
+.sheet-sign {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 58px;
+  color: var(--text-soft);
+  font-size: 0.93rem;
+}
+
+.sheet-sign span {
+  padding-top: 5px;
+  border-top: 1px solid var(--text);
+}
+
+/* who pays on time */
+
+.records {
+  max-width: 680px;
+}
+
+.records .strip-key {
+  margin-top: 16px;
+}
+
+/* ---------- the rest ---------- */
+
+.front-more {
+  background: var(--band);
+}
+
+.front-more > div {
+  padding-block: clamp(44px, 6vw, 80px);
+}
+
+.front-more dl {
+  margin-top: 26px;
+  border-top: 1.5px solid var(--ink);
+}
+
+.front-more dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 2px 40px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.front-more dt {
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.front-more dd {
+  max-width: 68ch;
+}
+
+.front-end {
+  background: var(--ink);
+  color: #fff;
+}
+
+.front-end > div {
+  padding-block: clamp(44px, 6vw, 84px) 26px;
+}
+
+.front-end h2 {
+  color: #fff;
+  font-size: clamp(2rem, 1.1rem + 3.4vw, 3.7rem);
+  font-stretch: 112%;
+  font-weight: 700;
+}
+
+.front-end .row {
+  margin-top: 26px;
+}
+
+.front-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  margin-top: clamp(48px, 6vw, 84px);
+  padding-top: 20px;
+  border-top: 1px solid rgb(255 255 255 / 0.28);
+  color: #d5e4e0;
+}
+
+.front-foot .brand {
+  color: #fff;
+}
+
+.front-foot a {
+  margin-left: auto;
+  color: #fff;
+}
+
+@media (max-width: 1080px) {
+  .entry {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+
+  .entry time,
+  .any-day {
+    grid-row: span 2;
+  }
+
+  .entry time b {
+    font-size: 3.6rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .try {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .try-answer {
+    border-top: 2px dotted #8ba8a2;
+    border-left: 0;
+  }
+
+  .try-answer::before,
+  .try-answer::after {
+    top: -13px;
+    bottom: auto;
+    left: 0;
+    width: 12px;
+    height: 24px;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .try-answer::after {
+    right: 0;
+    left: auto;
+    border-radius: 12px 0 0 12px;
+  }
+
+  .twelve ol {
+    columns: 2;
+  }
+}
+
+@media (max-width: 620px) {
+  .front-nav {
+    gap: 16px;
+    min-height: 66px;
+  }
+
+  .front-nav .wide-only {
+    display: none;
+  }
+
+  .try .risk,
+  .try-line:not(.strong) {
+    gap: 1px 10px;
+    padding-inline: 8px;
+  }
+
+  .try-line.strong {
+    padding-right: 8px;
+  }
+
+  .try .soft {
+    margin-left: 3px;
+  }
+
+  .try-stub,
+  .try-answer {
+    padding: 18px 16px 20px;
+  }
+
+  .try legend span {
+    display: block;
+    float: none;
+  }
+
+  .try .answer,
+  .try .answer.is-short {
+    position: static;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+  }
+
+  .entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding-top: 24px;
+  }
+
+  .entry time {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+  }
+
+  .entry time b {
+    margin: 0;
+    font-size: 2.7rem;
+    line-height: 1;
+  }
+
+  .entry time span {
+    margin-left: auto;
+  }
+
+  .entry-show {
+    margin-top: 8px;
+  }
+
+  .sheet {
+    padding: 22px 18px 18px;
+  }
+
+  .front-more dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .front-foot a {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 440px) {
+  .twelve ol {
+    columns: 1;
+  }
+
+  .twelve li {
+    min-height: 0;
+  }
+}

@@ -1,0 +1,366 @@
+/* ---------- tables, banded like ledger paper ---------- */
+
+.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.4;
+}
+
+.ledger th,
+.ledger td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ledger thead th {
+  padding-block: 8px;
+  border-bottom: 1.5px solid var(--ink);
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  font-stretch: var(--narrow);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ledger tbody tr:nth-child(even) {
+  background: var(--band);
+}
+
+.ledger tfoot td {
+  border-top: 1.5px solid var(--ink);
+  font-weight: 650;
+}
+
+.ledger .end {
+  text-align: right;
+}
+
+.ledger .num {
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger td a {
+  text-decoration-color: #9dbab4;
+}
+
+.ledger td a:hover {
+  text-decoration-color: currentcolor;
+}
+
+.ledger .sub {
+  display: block;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.ledger .sub.short {
+  color: var(--red);
+}
+
+.ledger .actions {
+  white-space: nowrap;
+}
+
+/* Bands per day instead of per line */
+.ledger.by-day tbody tr:nth-child(n) {
+  background: none;
+}
+
+.ledger.by-day tbody:nth-of-type(odd) {
+  background: var(--band);
+}
+
+.ledger.by-day td {
+  padding-block: 7px;
+}
+
+.ledger.by-day .day-line + tr td {
+  padding-top: 11px;
+}
+
+.ledger.by-day tr:last-child td {
+  padding-bottom: 11px;
+}
+
+.ledger .is-short td {
+  color: var(--red);
+}
+
+.due-now {
+  padding: 1px 6px;
+  margin-left: -6px;
+  background: linear-gradient(100deg, transparent 0, var(--marker) 3%, var(--marker) 96%, transparent 100%);
+}
+
+/* ---------- status ---------- */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.status svg {
+  flex: none;
+  color: var(--ink);
+}
+
+.status.bounced {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.status.bounced svg,
+.status.settled svg {
+  color: var(--red);
+}
+
+.status.quiet svg {
+  color: #7d918d;
+}
+
+/* ---------- how a customer's cheques turned out ---------- */
+
+.strip {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+  vertical-align: middle;
+}
+
+.strip i {
+  width: 6px;
+  height: 18px;
+  border-radius: 1px;
+  background: var(--ink);
+}
+
+.strip i.late {
+  height: 18px;
+  background: linear-gradient(var(--ink), var(--ink)) bottom / 100% 9px no-repeat;
+  box-shadow: inset 0 0 0 1px #9dbab4;
+}
+
+.strip i.bounced {
+  position: relative;
+  background: var(--red);
+  height: 9px;
+}
+
+.strip.large {
+  gap: 5px;
+  height: 40px;
+}
+
+.strip.large i {
+  width: 11px;
+  height: 38px;
+}
+
+.strip.large i.late {
+  background-size: 100% 19px;
+}
+
+.strip.large i.bounced {
+  height: 18px;
+}
+
+.strip-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+.strip-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* ---------- filters ---------- */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 14px;
+  margin-bottom: 18px;
+}
+
+.filters .field {
+  flex: 0 1 auto;
+}
+
+.filters .input {
+  min-height: 42px;
+}
+
+.filters .grow {
+  flex: 1 1 200px;
+}
+
+.table-foot a {
+  padding-block: 4px;
+}
+
+.table-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 16px;
+  color: var(--text-soft);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.empty {
+  max-width: 560px;
+  padding: 34px 0;
+}
+
+.empty h1,
+.empty h2 {
+  margin-bottom: 8px;
+}
+
+.empty p + .row,
+.empty p + a {
+  margin-top: 18px;
+}
+
+/* ---------- phones: each line folds into two ---------- */
+
+@media screen and (max-width: 760px) {
+  .ledger.folds,
+  .ledger.folds tbody,
+  .ledger.folds tfoot {
+    display: block;
+  }
+
+  .ledger.folds thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .ledger.folds tbody tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1px 14px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 11px var(--gutter);
+  }
+
+  .ledger.folds.by-day tbody {
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 9px var(--gutter);
+  }
+
+  .ledger.folds.by-day tbody tr {
+    margin: 0;
+    padding: 4px 0;
+  }
+
+  .ledger.folds.by-day tbody tr td {
+    padding: 0;
+  }
+
+  .ledger.folds.by-day .day-line {
+    color: var(--text-soft);
+    font-size: 0.94rem;
+  }
+
+  .ledger.folds.by-day .day-line .short {
+    font-weight: 600;
+  }
+
+  .ledger.folds td {
+    padding: 0;
+  }
+
+  .ledger.folds .c-name .sub {
+    font-weight: 400;
+  }
+
+  .ledger.folds td:empty {
+    display: none;
+  }
+
+  .ledger.folds .c-name {
+    grid-row: 1;
+    grid-column: 1;
+    font-weight: 600;
+  }
+
+  .ledger.folds .c-amount {
+    grid-row: 1;
+    grid-column: 2;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .ledger.folds .c-more {
+    grid-row: 2;
+    grid-column: 1;
+    color: var(--text-soft);
+    font-size: 0.94rem;
+  }
+
+  .ledger.folds .c-side {
+    grid-row: 2;
+    grid-column: 2;
+    font-size: 0.94rem;
+    text-align: right;
+  }
+
+  .ledger.folds .c-wide {
+    grid-column: 1 / -1;
+  }
+
+  .ledger.folds .hide-small {
+    display: none;
+  }
+
+  /* The whole line opens the cheque */
+  .ledger.folds .c-name a.opens::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+
+  .ledger.folds .above {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ledger.folds tfoot tr {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .ledger.folds tfoot td {
+    border: 0;
+  }
+}
+
+@media print, (min-width: 761px) {
+  .only-small {
+    display: none;
+  }
+}

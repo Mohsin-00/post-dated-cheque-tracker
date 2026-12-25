@@ -1,0 +1,184 @@
+/*
+ * One-ink printing, like a bank form: structure is printed in ink, what people filled in is near-black.
+ * Tables carry the pale bands of old ledger paper. Yellow is a highlighter: it marks what to do next.
+ * Red means a cheque came back or money is short, and is used for nothing else.
+ */
+:root {
+  --ink: #0d3f3c;
+  --ink-deep: #08302e;
+  --ink-soft: #41625e;
+  --rule: #c5d6d1;
+  --rule-soft: #dfe9e6;
+  --band: #eef5f2;
+  --wash: #f6faf8;
+  --paper: #ffffff;
+  --text: #16211f;
+  --text-soft: #4c5f5b;
+  --marker: #ffd84d;
+  --marker-soft: #fff4c4;
+  --red: #b3261e;
+  --red-wash: #fcefed;
+  --line: #008572;
+  --line-context: #7a8b88;
+
+  --narrow: 88%;
+  --wide: 108%;
+  --radius: 4px;
+  --page: 1240px;
+  --gutter: clamp(16px, 3vw, 32px);
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-anek), var(--font-anek-ext), "Noto Naskh Arabic", "Segoe UI", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 650;
+  font-stretch: var(--wide);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+/* Easier to hit with a finger. */
+h2 a {
+  padding-block: 4px;
+}
+
+h3 {
+  font-size: 1.05rem;
+  font-stretch: 100%;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--line);
+  outline-offset: 2px;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.soft {
+  color: var(--text-soft);
+}
+
+.small {
+  font-size: 0.9rem;
+}
+
+.short {
+  color: var(--red);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.stack {
+  display: grid;
+  gap: var(--gap, 16px);
+}
+
+/* Wide tables scroll inside their own box instead of stretching the page. */
+.stack > * {
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap, 10px);
+}
+
+.spread {
+  justify-content: space-between;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
